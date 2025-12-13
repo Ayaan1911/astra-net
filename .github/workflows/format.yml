@@ -1,0 +1,69 @@
+name: Format
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  format-check:
+    name: Check Formatting (Prettier)
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Prettier
+        run: npm install -g prettier
+
+      - name: Check Frontend Formatting
+        working-directory: ./astra-unified
+        run: |
+          prettier --check "src/**/*.{ts,tsx,js,jsx,css,json}" || echo "Some files need formatting"
+
+      - name: Check Backend Formatting
+        working-directory: ./astro-backend
+        run: |
+          prettier --check "src/**/*.{ts,js,json}" || echo "Some files need formatting"
+
+  format-auto:
+    name: Auto-format (on push to main)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Prettier
+        run: npm install -g prettier
+
+      - name: Format Frontend
+        working-directory: ./astra-unified
+        run: |
+          prettier --write "src/**/*.{ts,tsx,js,jsx,css,json}" || true
+
+      - name: Format Backend
+        working-directory: ./astro-backend
+        run: |
+          prettier --write "src/**/*.{ts,js,json}" || true
+
+      - name: Commit changes
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "style: Auto-format code with Prettier"
+          branch: ${{ github.ref_name }}

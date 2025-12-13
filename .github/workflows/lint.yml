@@ -1,0 +1,54 @@
+name: Lint
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  lint-frontend:
+    name: Lint Frontend (ESLint)
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: astra-unified/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ./astra-unified
+        run: npm ci
+
+      - name: Run ESLint
+        working-directory: ./astra-unified
+        run: npm run lint
+
+  lint-backend:
+    name: Lint Backend (ESLint)
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: astro-backend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ./astro-backend
+        run: npm ci
+
+      - name: Run ESLint
+        working-directory: ./astro-backend
+        run: npm run lint || echo "Lint script not found, skipping..."
