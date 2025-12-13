@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astra-Aditya – Solar Threat Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="solar-background">
+        <canvas id="solar-canvas"></canvas>
+        <div class="sun-container">
+            <div class="sun"></div>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1 class="dashboard-title">Astra-Aditya</h1>
+            <p class="dashboard-subtitle">Solar Threat Intelligence</p>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="activity-gauge-card">
+                <h2 class="card-title">Solar Activity Index</h2>
+                <div class="gauge-container">
+                    <svg class="gauge-svg" viewBox="0 0 200 120">
+                        <defs>
+                            <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#F5A623;stop-opacity:0.3" />
+                                <stop offset="100%" style="stop-color:#F5A623;stop-opacity:0.8" />
+                            </linearGradient>
+                        </defs>
+                        <path class="gauge-track" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#3A3636" stroke-width="2"/>
+                        <path class="gauge-fill" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gaugeGradient)" stroke-width="3" stroke-linecap="round"/>
+                        <circle class="gauge-indicator" cx="100" cy="100" r="4" fill="#F5A623"/>
+                    </svg>
+                    <div class="gauge-value">
+                        <span class="value-number">7.2</span>
+                        <span class="value-label">Moderate</span>
+                    </div>
+                </div>
+                <div class="gauge-scale">
+                    <span>Low</span>
+                    <span>Moderate</span>
+                    <span>High</span>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <h2 class="card-title">Current Condition</h2>
+                <div class="condition-status">
+                    <div class="status-indicator active"></div>
+                    <span class="status-text">Active Monitoring</span>
+                </div>
+                <div class="summary-metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Last Update</span>
+                        <span class="metric-value">2 min ago</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Next CME ETA</span>
+                        <span class="metric-value">18 hours</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Flare Class</span>
+                        <span class="metric-value">M2.1</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Three-Card Grid -->
+        <section class="cards-grid">
+            <div class="metric-card">
+                <h3 class="card-title-small">Solar Wind</h3>
+                <div class="metric-display">
+                    <div class="metric-large">
+                        <span class="metric-number">485</span>
+                        <span class="metric-unit">km/s</span>
+                    </div>
+                    <div class="metric-trend">
+                        <span class="trend-indicator up">↑</span>
+                        <span class="trend-value">+12 km/s</span>
+                    </div>
+                </div>
+                <div class="metric-details">
+                    <div class="detail-row">
+                        <span>Density</span>
+                        <span>3.2 p/cm³</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Temperature</span>
+                        <span>125,000 K</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <h3 class="card-title-small">Solar Flares</h3>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-marker m-class"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-time">14:32 UTC</span>
+                            <span class="timeline-class">M2.1</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker c-class"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-time">11:15 UTC</span>
+                            <span class="timeline-class">C8.3</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker c-class"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-time">08:42 UTC</span>
+                            <span class="timeline-class">C5.1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <h3 class="card-title-small">CME Direction</h3>
+                <div class="cme-visualization">
+                    <div class="cme-compass">
+                        <svg viewBox="0 0 200 200" class="compass-svg">
+                            <circle cx="100" cy="100" r="80" fill="none" stroke="#3A3636" stroke-width="1"/>
+                            <line x1="100" y1="20" x2="100" y2="100" stroke="#3A3636" stroke-width="1"/>
+                            <line x1="100" y1="100" x2="100" y2="180" stroke="#3A3636" stroke-width="1"/>
+                            <line x1="20" y1="100" x2="100" y2="100" stroke="#3A3636" stroke-width="1"/>
+                            <line x1="100" y1="100" x2="180" y2="100" stroke="#3A3636" stroke-width="1"/>
+                            <path class="cme-vector" d="M 100 100 L 100 40" stroke="#F5A623" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="100" cy="40" r="4" fill="#F5A623"/>
+                        </svg>
+                    </div>
+                    <div class="cme-info">
+                        <span class="cme-angle">Earth-directed</span>
+                        <span class="cme-speed">1,200 km/s</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Chips -->
+        <section class="impact-section">
+            <h2 class="section-title">Impact Assessment</h2>
+            <div class="impact-chips">
+                <div class="impact-chip">
+                    <span class="chip-icon">🛰️</span>
+                    <span class="chip-label">GPS</span>
+                    <span class="chip-status moderate">Moderate</span>
+                </div>
+                <div class="impact-chip">
+                    <span class="chip-icon">✈️</span>
+                    <span class="chip-label">Aviation Radiation</span>
+                    <span class="chip-status low">Low</span>
+                </div>
+                <div class="impact-chip">
+                    <span class="chip-icon">⚡</span>
+                    <span class="chip-label">Power Grid</span>
+                    <span class="chip-status low">Low</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Graph Section -->
+        <section class="graph-section">
+            <h2 class="section-title">7-Day Solar Activity</h2>
+            <div class="graph-card">
+                <canvas id="activity-graph"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

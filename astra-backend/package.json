@@ -1,0 +1,35 @@
+{
+  "name": "astra-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node-dev --respawn --transpile-only --esm src/index.ts",
+    "db:init": "node dist/db-init.js",
+    "ingest:tle": "node dist/ingest-tle.js",
+    "ingest:solar": "node dist/ingest-solar.js",
+    "ingest:earth": "node dist/ingest-earth.js",
+    "threat:calculate": "node dist/calculate-threat-score.js"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "bullmq": "^4.15.0",
+    "cors": "^2.8.5",
+    "csv-parse": "^6.1.0",
+    "express": "^4.18.2",
+    "pg": "^8.11.3",
+    "redis": "^4.6.11",
+    "satellite.js": "^5.0.0",
+    "socket.io": "^4.6.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/csv-parse": "^1.1.12",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.0",
+    "@types/pg": "^8.10.9",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.3.3"
+  }
+}

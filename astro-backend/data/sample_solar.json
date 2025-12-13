@@ -1,0 +1,28 @@
+{
+  "solarEvents": [
+    {
+      "source": "NOAA-SWPC",
+      "event_type": "X-ray",
+      "kp_index": 4.5,
+      "xray_flux": 2.3e-6,
+      "solar_wind_speed": 450,
+      "magnitude": "M1.2",
+      "timestamp": "2024-01-15T10:45:00Z"
+    },
+    {
+      "source": "NASA-DONKI",
+      "event_type": "CME",
+      "cme_speed": 850,
+      "cme_direction": "Earth-directed",
+      "timestamp": "2024-01-15T06:00:00Z"
+    }
+  ],
+  "summary": {
+    "kpIndex": 4.5,
+    "xrayFlux": 2.3e-6,
+    "solarWindSpeed": 450,
+    "flareSeverity": "M-class",
+    "cmeActive": true,
+    "solarScore": 52
+  }
+}

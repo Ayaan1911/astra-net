@@ -1,0 +1,14 @@
+{
+  "name": "astra-aditya-solar-threat-intelligence",
+  "version": "1.0.0",
+  "description": "Premium Solar Threat Intelligence Dashboard",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "dev": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  }
+}
+

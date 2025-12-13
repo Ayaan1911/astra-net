@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Space Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="spaceCanvas"></canvas>
+
+    <div class="login-container">
+        <div class="login-box">
+            <h1>LOGIN</h1>
+
+            <!-- Step 1: Email -->
+            <div id="step1" class="step-content active">
+                <div class="step-header">
+                    <h2>Enter Email</h2>
+                </div>
+                <form id="step1Form">
+                    <div class="form-group">
+                        <label for="emailAddr">Email Address</label>
+                        <input type="email" id="emailAddr" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <button type="button" class="signin-btn" id="sendOtpBtn">Send OTP</button>
+                </form>
+            </div>
+
+            <!-- Step 2: OTP -->
+            <div id="step2" class="step-content">
+                <div class="step-header">
+                    <h2>Enter OTP</h2>
+                </div>
+                <form id="step2Form">
+                    <div class="form-group">
+                        <label>6-Digit OTP sent to your email</label>
+                        <div class="otp-group" id="otpGroup">
+                            <input type="number" class="otp-input" min="0" max="9" placeholder="0">
+                            <input type="number" class="otp-input" min="0" max="9" placeholder="0">
+                            <input type="number" class="otp-input" min="0" max="9" placeholder="0">
+                            <input type="number" class="otp-input" min="0" max="9" placeholder="0">
+                            <input type="number" class="otp-input" min="0" max="9" placeholder="0">
+                            <input type="number" class="otp-input" min="0" max="9" placeholder="0">
+                        </div>
+                        <div class="timer" id="timer"></div>
+                    </div>
+                    <button type="submit" class="signin-btn">Login</button>
+                    <button type="button" class="btn-back" id="backBtn">← Change Email</button>
+                </form>
+            </div>
+
+            <div class="success-message" id="successMessage"></div>
+        </div>
+    </div>
+
+    <script src="canvas.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+	"info": {
+		"_postman_id": "astra-net-api-collection",
+		"name": "Astra-Net Complete API",
+		"description": "Complete API collection for Astra-Net with authentication, monitoring, UTS testing, and threat APIs",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Monitoring",
+			"item": [
+				{
+					"name": "Health Check",
+					"event": [{"listen": "test", "script": {"exec": ["pm.test('Health check returns ok', function() { pm.response.to.have.status(200); var jsonData = pm.response.json(); pm.expect(jsonData.status).to.eql('ok'); pm.expect(jsonData.uptime).to.be.above(0); });"], "type": "text/javascript"}}],
+					"request": {"method": "GET", "header": [], "url": {"raw": "{{baseUrl}}/api/v1/health", "host": ["{{baseUrl}}"], "path": ["api", "v1", "health"]}},
+					"response": []
+				},
+				{
+					"name": "Metrics",
+					"request": {"method": "GET", "header": [], "url": {"raw": "{{baseUrl}}/api/v1/metrics", "host": ["{{baseUrl}}"], "path": ["api", "v1", "metrics"]}},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "UTS Engine Tests",
+			"item": [
+				{
+					"name": "UTS Test - Normal Scenario",
+					"event": [{"listen": "test", "script": {"exec": ["pm.test('UTS returns valid response', function() {", "    pm.response.to.have.status(200);", "    var jsonData = pm.response.json();", "    pm.expect(jsonData.uts).to.be.a('number');", "    pm.expect(jsonData.components).to.have.property('solar');", "    pm.expect(jsonData.components).to.have.property('earth');", "    pm.expect(jsonData.components).to.have.property('orbit');", "    pm.expect(jsonData.alert).to.be.a('boolean');", "});", "", "pm.test('Normal scenario has low UTS (no alert with default threshold)', function() {", "    var jsonData = pm.response.json();", "    pm.expect(jsonData.alert).to.be.false;", "    pm.expect(jsonData.uts).to.be.below(70);", "});"], "type": "text/javascript"}}],
+					"request": {"method": "GET", "header": [], "url": {"raw": "{{baseUrl}}/api/v1/uts/test?scenario=normal", "host": ["{{baseUrl}}"], "path": ["api", "v1", "uts", "test"], "query": [{"key": "scenario", "value": "normal"}]}},
+					"response": []
+				},
+				{
+					"name": "UTS Test - High Solar (Alert Expected)",
+					"event": [{"listen": "test", "script": {"exec": ["pm.test('High solar scenario triggers alert at threshold 50', function() {", "    pm.response.to.have.status(200);", "    var jsonData = pm.response.json();", "    pm.expect(jsonData.alert).to.be.true;", "    pm.expect(jsonData.uts).to.be.at.least(50);", "});"], "type": "text/javascript"}}],
+					"request": {"method": "GET", "header": [], "url": {"raw": "{{baseUrl}}/api/v1/uts/test?scenario=high-solar&threshold=50", "host": ["{{baseUrl}}"], "path": ["api", "v1", "uts", "test"], "query": [{"key": "scenario", "value": "high-solar"}, {"key": "threshold", "value": "50"}]}},
+					"response": []
+				},
+				{
+					"name": "UTS Test - Critical Scenario",
+					"event": [{"listen": "test", "script": {"exec": ["pm.test('Critical scenario has very high UTS', function() {", "    pm.response.to.have.status(200);", "    var jsonData = pm.response.json();", "    pm.expect(jsonData.uts).to.be.at.least(80);", "    pm.expect(jsonData.riskLevel).to.eql('Severe');", "    pm.expect(jsonData.alert).to.be.true;", "});"], "type": "text/javascript"}}],
+					"request": {"method": "GET", "header": [], "url": {"raw": "{{baseUrl}}/api/v1/uts/test?scenario=critical", "host": ["{{baseUrl}}"], "path": ["api", "v1", "uts", "test"], "query": [{"key": "scenario", "value": "critical"}]}},
+					"response": []
+				},
+				{
+					"name": "UTS Test - Low Scenario",
+					"event": [{"listen": "test", "script": {"exec": ["pm.test('Low scenario has minimal UTS', function() {", "    pm.response.to.have.status(200);", "    var jsonData = pm.response.json();", "    pm.expect(jsonData.uts).to.be.below(30);", "    pm.expect(jsonData.riskLevel).to.eql('Low');", "    pm.expect(jsonData.alert).to.be.false;", "});"], "type": "text/javascript"}}],
+					"request": {"method": "GET", "header": [], "url": {"raw": "{{baseUrl}}/api/v1/uts/test?scenario=low", "host": ["{{baseUrl}}"], "path": ["api", "v1", "uts", "test"], "query": [{"key": "scenario", "value": "low"}]}},
+					"response": []
+				},
+				{
+					"name": "UTS Scenarios List",
+					"request": {"method": "GET", "header": [], "url": {"raw": "{{baseUrl}}/api/v1/uts/scenarios", "host": ["{{baseUrl}}"], "path": ["api", "v1", "uts", "scenarios"]}},
+					"response": []
+				},
+				{
+					"name": "UTS Compute Custom Values",
+					"request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n    \"solar\": 75,\n    \"earth\": 50,\n    \"orbit\": 30\n}"}, "url": {"raw": "{{baseUrl}}/api/v1/uts/compute", "host": ["{{baseUrl}}"], "path": ["api", "v1", "uts", "compute"]}},
+					"response": []
+				},
+				{
+					"name": "UTS Current (from DB or Mock)",
+					"request": {"method": "GET", "header": [], "url": {"raw": "{{baseUrl}}/api/v1/uts/current?mock=true", "host": ["{{baseUrl}}"], "path": ["api", "v1", "uts", "current"], "query": [{"key": "mock", "value": "true"}]}},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Authentication",
+			"item": [
+				{"name": "1. Request OTP", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"email\": \"{{testEmail}}\"}"}, "url": {"raw": "{{baseUrl}}/api/v1/auth/request-otp", "host": ["{{baseUrl}}"], "path": ["api", "v1", "auth", "request-otp"]}}, "response": []},
+				{"name": "2. Verify OTP", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"email\": \"{{testEmail}}\", \"otp\": \"{{otpCode}}\"}"}, "url": {"raw": "{{baseUrl}}/api/v1/auth/verify-otp", "host": ["{{baseUrl}}"], "path": ["api", "v1", "auth", "verify-otp"]}}, "response": []},
+				{"name": "3. Get Current User", "request": {"method": "GET", "header": [], "url": {"raw": "{{baseUrl}}/api/v1/auth/me", "host": ["{{baseUrl}}"], "path": ["api", "v1", "auth", "me"]}}, "response": []},
+				{"name": "4. Logout", "request": {"method": "POST", "header": [], "url": {"raw": "{{baseUrl}}/api/v1/auth/logout", "host": ["{{baseUrl}}"], "path": ["api", "v1", "auth", "logout"]}}, "response": []}
+			]
+		},
+		{
+			"name": "Threat APIs",
+			"item": [
+				{"name": "Orbit API", "request": {"method": "GET", "header": [], "url": {"raw": "{{baseUrl}}/api/v1/orbit", "host": ["{{baseUrl}}"], "path": ["api", "v1", "orbit"]}}, "response": []},
+				{"name": "Earth API", "request": {"method": "GET", "header": [], "url": {"raw": "{{baseUrl}}/api/v1/earth", "host": ["{{baseUrl}}"], "path": ["api", "v1", "earth"]}}, "response": []},
+				{"name": "Solar API", "request": {"method": "GET", "header": [], "url": {"raw": "{{baseUrl}}/api/v1/solar", "host": ["{{baseUrl}}"], "path": ["api", "v1", "solar"]}}, "response": []},
+				{"name": "Threat Unified API", "request": {"method": "GET", "header": [], "url": {"raw": "{{baseUrl}}/api/v1/threat/unified", "host": ["{{baseUrl}}"], "path": ["api", "v1", "threat", "unified"]}}, "response": []}
+			]
+		}
+	],
+	"variable": [
+		{"key": "baseUrl", "value": "http://localhost:4000", "type": "string"},
+		{"key": "testEmail", "value": "test@example.com", "type": "string"},
+		{"key": "otpCode", "value": "123456", "type": "string"}
+	]
+}
